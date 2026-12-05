@@ -76,6 +76,9 @@ elseif("$ENV{ROS_VERSION}" EQUAL 2)
     find_package(${_dep} REQUIRED)
   endforeach()
 
+  # libopencv-dev is a build_depend for cv_bridge (see package.xml), not a package of the interfaces
+  ament_package_xml()
+  list(REMOVE_ITEM ${PROJECT_NAME}_BUILD_DEPENDS libopencv-dev)
   rosidl_auto_generate_interfaces(ADD_LINTER_TESTS)
 
   rosidl_get_typesupport_target(cpp_typesupport_target "${PROJECT_NAME}" "rosidl_typesupport_cpp")
