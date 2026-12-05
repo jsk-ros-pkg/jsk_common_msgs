@@ -16,3 +16,7 @@ jobs:
       - uses: ros-industrial/industrial_ci@master
         env:
           ROS_DISTRO: ${{ matrix.ROS_DISTRO }}
+          # lyrical and rolling with the repository of the build farm (building), as the build farm builds the packages
+          # with it: the changes of the dependencies (e.g. of cv_bridge) break the build there before they reach the
+          # testing and main ones
+          ROS_REPOSITORY_PATH: ${{ (matrix.ROS_DISTRO == 'lyrical' || matrix.ROS_DISTRO == 'rolling') && 'http://repo.ros2.org/ubuntu/building' || '' }}
