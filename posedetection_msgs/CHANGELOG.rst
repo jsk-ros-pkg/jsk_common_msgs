@@ -2,6 +2,21 @@
 Changelog for package posedetection_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Merge pull request `#37 <https://github.com/jsk-ros-pkg/jsk_common_msgs/issues/37>`_ from k-okada/ci-testing-repo
+* posedetection_msgs: libopencv-dev is not a dependency of the interfaces
+  rosidl_auto_generate_interfaces() passes all the build_depend of
+  package.xml to rosidl_generate_interfaces(), which fails for libopencv-dev
+  as it is not a CMake package.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* posedetection_msgs: libopencv-dev to build with cv_bridge 4.1.1 of rolling
+  cv_bridge 4.1.1 finds OpenCV in its CMake config for the packages using it,
+  but has libopencv-dev as build_depend only, so the build farm does not
+  install it for posedetection_msgs (`ros-perception/vision_opencv#702 <https://github.com/ros-perception/vision_opencv/issues/702>`_).
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Kei Okada
+
 5.0.2 (2026-09-06)
 ------------------
 * Fix message_filters::Subscriber API compatibility between Jazzy and Kilted+,
