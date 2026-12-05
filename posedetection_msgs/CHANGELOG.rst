@@ -2,8 +2,8 @@
 Changelog for package posedetection_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+5.0.3 (2026-12-06)
+------------------
 * Merge pull request `#37 <https://github.com/jsk-ros-pkg/jsk_common_msgs/issues/37>`_ from k-okada/ci-testing-repo
 * posedetection_msgs: libopencv-dev is not a dependency of the interfaces
   rosidl_auto_generate_interfaces() passes all the build_depend of
